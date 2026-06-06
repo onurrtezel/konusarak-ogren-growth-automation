@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Konuşarak Öğren Growth Automation Hub — AI-powered lead generation, enrichment, and outreach system for HR professionals in Turkey.">
+    <title>Konuşarak Öğren — Growth Automation Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-bg">
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+        <div class="ambient-orb ambient-orb-3"></div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M14 2L26 8V20L14 26L2 20V8L14 2Z" stroke="url(#logo-grad)" stroke-width="2" fill="none"/>
+                        <path d="M14 8L20 11V17L14 20L8 17V11L14 8Z" fill="url(#logo-grad)"/>
+                        <defs>
+                            <linearGradient id="logo-grad" x1="2" y1="2" x2="26" y2="26">
+                                <stop offset="0%" stop-color="#818cf8"/>
+                                <stop offset="100%" stop-color="#06b6d4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">KÖ Growth</span>
+                    <span class="logo-subtitle">Automation Hub</span>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-view="dashboard" id="nav-dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item" data-view="pipeline" id="nav-pipeline">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 12H16L14 15H10L8 12H2"/>
+                    <path d="M5.45 5.11L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.45-6.89A2 2 0 0016.76 4H7.24a2 2 0 00-1.79 1.11z"/>
+                </svg>
+                <span>Pipeline</span>
+            </a>
+            <a href="#" class="nav-item" data-view="leads" id="nav-leads">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 010 7.75"/>
+                </svg>
+                <span>Lead Listesi</span>
+            </a>
+            <a href="#" class="nav-item" data-view="outreach" id="nav-outreach">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                </svg>
+                <span>Outreach</span>
+            </a>
+            <a href="#" class="nav-item" data-view="workflow" id="nav-workflow">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                </svg>
+                <span>Workflow</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="pipeline-mini-stats">
+                <div class="mini-stat">
+                    <span class="mini-stat-value" id="sidebar-total">—</span>
+                    <span class="mini-stat-label">Toplam</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-value" id="sidebar-enriched">—</span>
+                    <span class="mini-stat-label">Enriched</span>
+                </div>
+                <div class="mini-stat">
+                    <span class="mini-stat-value" id="sidebar-contacted">—</span>
+                    <span class="mini-stat-label">Contacted</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="main-content">
+        <!-- Top Bar -->
+        <header class="topbar" id="topbar">
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menu-toggle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <h1 class="page-title" id="page-title">Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <div class="search-box" id="global-search-box">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" placeholder="Lead ara..." id="global-search" autocomplete="off">
+                </div>
+                <button class="btn-icon" id="btn-run-pipeline" title="Pipeline'ı Çalıştır">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="5,3 19,12 5,21"/>
+                    </svg>
+                </button>
+                <div class="topbar-avatar" id="topbar-avatar">
+                    <span>KÖ</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==================== DASHBOARD VIEW ==================== -->
+        <section class="view active" id="view-dashboard">
+            <!-- Stat Cards -->
+            <div class="stat-cards" id="stat-cards">
+                <div class="stat-card" id="stat-total-leads">
+                    <div class="stat-card-icon blue">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 00-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 010 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-value" id="stat-val-total">—</span>
+                        <span class="stat-card-label">Toplam Lead</span>
+                    </div>
+                    <div class="stat-card-trend up">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/>
+                        </svg>
+                        <span>+12%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" id="stat-enriched">
+                    <div class="stat-card-icon purple">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-value" id="stat-val-enriched">—</span>
+                        <span class="stat-card-label">Enriched</span>
+                    </div>
+                    <div class="stat-card-trend up">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/>
+                        </svg>
+                        <span>100%</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" id="stat-messages">
+                    <div class="stat-card-icon teal">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-value" id="stat-val-messages">—</span>
+                        <span class="stat-card-label">Mesaj Üretildi</span>
+                    </div>
+                    <div class="stat-card-trend up">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/>
+                        </svg>
+                        <span>AI</span>
+                    </div>
+                </div>
+
+                <div class="stat-card" id="stat-avg-score">
+                    <div class="stat-card-icon amber">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                        </svg>
+                    </div>
+                    <div class="stat-card-content">
+                        <span class="stat-card-value" id="stat-val-avg-score">—</span>
+                        <span class="stat-card-label">Ort. Lead Score</span>
+                    </div>
+                    <div class="stat-card-trend neutral">
+                        <span>/100</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card" id="chart-sector">
+                    <div class="chart-header">
+                        <h3>Sektör Dağılımı</h3>
+                    </div>
+                    <div class="chart-body" id="chart-sector-body"></div>
+                </div>
+                <div class="chart-card" id="chart-pipeline-funnel">
+                    <div class="chart-header">
+                        <h3>Pipeline Funnel</h3>
+                    </div>
+                    <div class="chart-body" id="chart-funnel-body"></div>
+                </div>
+            </div>
+
+            <!-- Second Charts Row -->
+            <div class="charts-row">
+                <div class="chart-card" id="chart-score-dist">
+                    <div class="chart-header">
+                        <h3>Lead Score Dağılımı</h3>
+                    </div>
+                    <div class="chart-body" id="chart-score-body"></div>
+                </div>
+                <div class="chart-card" id="chart-english-need">
+                    <div class="chart-header">
+                        <h3>İngilizce İhtiyaç Haritası</h3>
+                    </div>
+                    <div class="chart-body" id="chart-english-body"></div>
+                </div>
+            </div>
+
+            <!-- Top Leads -->
+            <div class="chart-card full-width" id="top-leads-card">
+                <div class="chart-header">
+                    <h3>🔥 En Yüksek Puanlı Leadler</h3>
+                </div>
+                <div class="top-leads-grid" id="top-leads-grid"></div>
+            </div>
+        </section>
+
+        <!-- ==================== PIPELINE VIEW ==================== -->
+        <section class="view" id="view-pipeline">
+            <div class="pipeline-header">
+                <div class="pipeline-filters">
+                    <select id="pipeline-sector-filter" class="filter-select">
+                        <option value="">Tüm Sektörler</option>
+                    </select>
+                    <select id="pipeline-score-filter" class="filter-select">
+                        <option value="">Tüm Puanlar</option>
+                        <option value="80">80+ Puan</option>
+                        <option value="60">60+ Puan</option>
+                        <option value="40">40+ Puan</option>
+                    </select>
+                </div>
+            </div>
+            <div class="kanban-board" id="kanban-board">
+                <div class="kanban-column" data-stage="new" id="kanban-new">
+                    <div class="kanban-column-header">
+                        <span class="kanban-dot new"></span>
+                        <h3>Yeni</h3>
+                        <span class="kanban-count" id="count-new">0</span>
+                    </div>
+                    <div class="kanban-cards" id="cards-new"></div>
+                </div>
+                <div class="kanban-column" data-stage="contacted" id="kanban-contacted">
+                    <div class="kanban-column-header">
+                        <span class="kanban-dot contacted"></span>
+                        <h3>İletişime Geçildi</h3>
+                        <span class="kanban-count" id="count-contacted">0</span>
+                    </div>
+                    <div class="kanban-cards" id="cards-contacted"></div>
+                </div>
+                <div class="kanban-column" data-stage="replied" id="kanban-replied">
+                    <div class="kanban-column-header">
+                        <span class="kanban-dot replied"></span>
+                        <h3>Yanıtlandı</h3>
+                        <span class="kanban-count" id="count-replied">0</span>
+                    </div>
+                    <div class="kanban-cards" id="cards-replied"></div>
+                </div>
+                <div class="kanban-column" data-stage="meeting" id="kanban-meeting">
+                    <div class="kanban-column-header">
+                        <span class="kanban-dot meeting"></span>
+                        <h3>Toplantı</h3>
+                        <span class="kanban-count" id="count-meeting">0</span>
+                    </div>
+                    <div class="kanban-cards" id="cards-meeting"></div>
+                </div>
+                <div class="kanban-column" data-stage="won" id="kanban-won">
+                    <div class="kanban-column-header">
+                        <span class="kanban-dot won"></span>
+                        <h3>Kazanıldı</h3>
+                        <span class="kanban-count" id="count-won">0</span>
+                    </div>
+                    <div class="kanban-cards" id="cards-won"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== LEADS LIST VIEW ==================== -->
+        <section class="view" id="view-leads">
+            <div class="leads-toolbar" id="leads-toolbar">
+                <div class="leads-search">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                    </svg>
+                    <input type="text" placeholder="İsim, şirket veya ünvan ara..." id="leads-search-input" autocomplete="off">
+                </div>
+                <div class="leads-filters">
+                    <select id="filter-sector" class="filter-select">
+                        <option value="">Tüm Sektörler</option>
+                    </select>
+                    <select id="filter-city" class="filter-select">
+                        <option value="">Tüm Şehirler</option>
+                    </select>
+                    <select id="filter-seniority" class="filter-select">
+                        <option value="">Tüm Seviyeler</option>
+                        <option value="director">Direktör</option>
+                        <option value="manager">Müdür</option>
+                        <option value="lead">Lead/Koordinatör</option>
+                        <option value="specialist">Uzman</option>
+                    </select>
+                    <select id="filter-stage" class="filter-select">
+                        <option value="">Tüm Aşamalar</option>
+                        <option value="new">Yeni</option>
+                        <option value="contacted">İletişime Geçildi</option>
+                        <option value="replied">Yanıtlandı</option>
+                        <option value="meeting">Toplantı</option>
+                        <option value="won">Kazanıldı</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="leads-table-wrapper">
+                <table class="leads-table" id="leads-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="lead_score" id="th-score">
+                                <span>Puan</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+                            </th>
+                            <th class="sortable" data-sort="full_name" id="th-name">
+                                <span>Ad Soyad</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+                            </th>
+                            <th id="th-title">Ünvan</th>
+                            <th class="sortable" data-sort="company" id="th-company">
+                                <span>Şirket</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+                            </th>
+                            <th id="th-sector">Sektör</th>
+                            <th class="sortable" data-sort="english_need_score" id="th-eng">
+                                <span>İng. İhtiyaç</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7-7 7 7"/></svg>
+                            </th>
+                            <th id="th-stage">Aşama</th>
+                            <th id="th-actions">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leads-tbody"></tbody>
+                </table>
+            </div>
+            <div class="leads-pagination" id="leads-pagination">
+                <span class="pagination-info" id="pagination-info"></span>
+                <div class="pagination-controls" id="pagination-controls"></div>
+            </div>
+        </section>
+
+        <!-- ==================== OUTREACH VIEW ==================== -->
+        <section class="view" id="view-outreach">
+            <div class="outreach-layout">
+                <div class="outreach-sidebar" id="outreach-lead-list">
+                    <div class="outreach-sidebar-header">
+                        <h3>Lead Seçin</h3>
+                        <input type="text" placeholder="Ara..." id="outreach-search" class="outreach-search-input" autocomplete="off">
+                    </div>
+                    <div class="outreach-lead-items" id="outreach-lead-items"></div>
+                </div>
+                <div class="outreach-content" id="outreach-content">
+                    <div class="outreach-empty-state" id="outreach-empty">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                            <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                        </svg>
+                        <h3>Outreach Mesajlarını Görüntüle</h3>
+                        <p>Soldaki listeden bir lead seçerek kişiselleştirilmiş mesajları görüntüleyin.</p>
+                    </div>
+                    <div class="outreach-detail hidden" id="outreach-detail">
+                        <div class="outreach-lead-header" id="outreach-lead-header"></div>
+                        <div class="outreach-tabs">
+                            <button class="outreach-tab active" data-tab="linkedin" id="tab-linkedin">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                                LinkedIn DM
+                            </button>
+                            <button class="outreach-tab" data-tab="email" id="tab-email">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                                Cold Email
+                            </button>
+                            <button class="outreach-tab" data-tab="sequence" id="tab-sequence">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                                Follow-up Dizisi
+                            </button>
+                        </div>
+                        <div class="outreach-message-area" id="outreach-message-area"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== WORKFLOW VIEW ==================== -->
+        <section class="view" id="view-workflow">
+            <div class="workflow-container" id="workflow-container">
+                <div class="workflow-intro">
+                    <h2>Otomasyon Workflow'u</h2>
+                    <p>Uçtan uca lead generation pipeline'ının görselleştirmesi. Her adım otomatik olarak bir sonrakini tetikler.</p>
+                </div>
+
+                <div class="workflow-pipeline" id="workflow-pipeline">
+                    <!-- Step 1: Data Collection -->
+                    <div class="workflow-step" data-step="1" id="wf-step-1">
+                        <div class="workflow-step-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                            </svg>
+                        </div>
+                        <div class="workflow-step-content">
+                            <span class="workflow-step-number">Adım 1</span>
+                            <h3>Veri Toplama</h3>
+                            <p>LinkedIn, şirket veritabanları ve web kaynaklarından HR profesyonellerinin bilgilerini toplama</p>
+                            <div class="workflow-step-details">
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Kaynak:</span>
+                                    <span class="detail-value">LinkedIn, Apollo, Web Scraping</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Çıktı:</span>
+                                    <span class="detail-value" id="wf-leads-count">— lead</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Araçlar:</span>
+                                    <span class="detail-value">Python, Selenium, API</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workflow-step-status done">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="workflow-connector" id="wf-conn-1">
+                        <div class="workflow-connector-line"></div>
+                        <div class="workflow-connector-dot"></div>
+                    </div>
+
+                    <!-- Step 2: Cleaning -->
+                    <div class="workflow-step" data-step="2" id="wf-step-2">
+                        <div class="workflow-step-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="workflow-step-content">
+                            <span class="workflow-step-number">Adım 2</span>
+                            <h3>Veri Temizleme</h3>
+                            <p>Duplikasyon kontrolü, format standardizasyonu, eksik veri tamamlama</p>
+                            <div class="workflow-step-details">
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">İşlemler:</span>
+                                    <span class="detail-value">Dedupe, Normalize, Validate</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Email Doğrulama:</span>
+                                    <span class="detail-value">Format + Domain Check</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workflow-step-status done">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="workflow-connector" id="wf-conn-2">
+                        <div class="workflow-connector-line"></div>
+                        <div class="workflow-connector-dot"></div>
+                    </div>
+
+                    <!-- Step 3: AI Enrichment -->
+                    <div class="workflow-step" data-step="3" id="wf-step-3">
+                        <div class="workflow-step-icon glow">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M12 2a4 4 0 014 4c0 1.95-2 3-2 8h-4c0-5-2-6.05-2-8a4 4 0 014-4z"/>
+                                <line x1="10" y1="18" x2="14" y2="18"/>
+                                <line x1="10" y1="21" x2="14" y2="21"/>
+                                <path d="M12 2V1"/>
+                                <path d="M4.22 4.22l-.71-.71"/>
+                                <path d="M19.78 4.22l.71-.71"/>
+                                <path d="M2 12H1"/>
+                                <path d="M23 12h-1"/>
+                            </svg>
+                        </div>
+                        <div class="workflow-step-content">
+                            <span class="workflow-step-number">Adım 3</span>
+                            <h3>AI Enrichment</h3>
+                            <p>Şirket sektörü, büyüklük, pain point analizi, İngilizce ihtiyaç skoru ve lead scoring</p>
+                            <div class="workflow-step-details">
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">AI Model:</span>
+                                    <span class="detail-value">GPT-4 + Rule Engine</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Enrichment:</span>
+                                    <span class="detail-value">Sektör, Büyüklük, Pain Points</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Scoring:</span>
+                                    <span class="detail-value">Lead Score + İng. İhtiyaç</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workflow-step-status done">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="workflow-connector" id="wf-conn-3">
+                        <div class="workflow-connector-line"></div>
+                        <div class="workflow-connector-dot"></div>
+                    </div>
+
+                    <!-- Step 4: Outreach Generation -->
+                    <div class="workflow-step" data-step="4" id="wf-step-4">
+                        <div class="workflow-step-icon glow">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
+                                <path d="M8 9h8"/>
+                                <path d="M8 13h4"/>
+                            </svg>
+                        </div>
+                        <div class="workflow-step-content">
+                            <span class="workflow-step-number">Adım 4</span>
+                            <h3>AI Outreach Üretimi</h3>
+                            <p>Her lead için kişiselleştirilmiş LinkedIn DM, cold email ve follow-up dizisi oluşturma</p>
+                            <div class="workflow-step-details">
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Kanallar:</span>
+                                    <span class="detail-value">LinkedIn DM + Cold Email</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Diziler:</span>
+                                    <span class="detail-value">3 Adımlı Follow-up</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Kişiselleştirme:</span>
+                                    <span class="detail-value">Sektör + Pain Point Bazlı</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workflow-step-status done">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="workflow-connector" id="wf-conn-4">
+                        <div class="workflow-connector-line"></div>
+                        <div class="workflow-connector-dot"></div>
+                    </div>
+
+                    <!-- Step 5: CRM -->
+                    <div class="workflow-step" data-step="5" id="wf-step-5">
+                        <div class="workflow-step-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <path d="M3 9h18"/>
+                                <path d="M9 21V9"/>
+                            </svg>
+                        </div>
+                        <div class="workflow-step-content">
+                            <span class="workflow-step-number">Adım 5</span>
+                            <h3>CRM & Takip</h3>
+                            <p>Pipeline yönetimi, yanıt sınıflandırma, lead takibi ve performans analitiği</p>
+                            <div class="workflow-step-details">
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Pipeline:</span>
+                                    <span class="detail-value">5 Aşamalı Kanban</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Analitik:</span>
+                                    <span class="detail-value">Score, Sector, Conversion</span>
+                                </div>
+                                <div class="workflow-detail-item">
+                                    <span class="detail-label">Otomasyon:</span>
+                                    <span class="detail-value">Auto-reply Classification</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="workflow-step-status done">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech Stack Section -->
+                <div class="workflow-tech-stack" id="workflow-tech-stack">
+                    <h3>Kullanılan Teknolojiler</h3>
+                    <div class="tech-grid">
+                        <div class="tech-card">
+                            <div class="tech-icon">🐍</div>
+                            <span class="tech-name">Python</span>
+                            <span class="tech-desc">Pipeline & Otomasyon</span>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon">🤖</div>
+                            <span class="tech-name">GPT-4 / AI</span>
+                            <span class="tech-desc">Enrichment & Outreach</span>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon">🌐</div>
+                            <span class="tech-name">Flask API</span>
+                            <span class="tech-desc">Backend Server</span>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon">📊</div>
+                            <span class="tech-name">Analytics</span>
+                            <span class="tech-desc">Dashboard & Charts</span>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon">📧</div>
+                            <span class="tech-name">Email Engine</span>
+                            <span class="tech-desc">Cold Outreach</span>
+                        </div>
+                        <div class="tech-card">
+                            <div class="tech-icon">💼</div>
+                            <span class="tech-name">LinkedIn</span>
+                            <span class="tech-desc">DM Automation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bonus Features -->
+                <div class="workflow-bonus" id="workflow-bonus">
+                    <h3>🎯 Bonus Özellikler</h3>
+                    <div class="bonus-grid">
+                        <div class="bonus-item">
+                            <span class="bonus-icon">🏆</span>
+                            <span class="bonus-title">Lead Scoring</span>
+                            <span class="bonus-desc">Composite scoring: seniority + company + sector + English need</span>
+                        </div>
+                        <div class="bonus-item">
+                            <span class="bonus-icon">📋</span>
+                            <span class="bonus-title">CRM Pipeline</span>
+                            <span class="bonus-desc">5-stage Kanban board with drag-and-drop</span>
+                        </div>
+                        <div class="bonus-item">
+                            <span class="bonus-icon">🔄</span>
+                            <span class="bonus-title">Multi-step Outreach</span>
+                            <span class="bonus-desc">3-step drip: initial → value-add → soft close</span>
+                        </div>
+                        <div class="bonus-item">
+                            <span class="bonus-icon">📨</span>
+                            <span class="bonus-title">Deliverability</span>
+                            <span class="bonus-desc">Email validation, send-time optimization</span>
+                        </div>
+                        <div class="bonus-item">
+                            <span class="bonus-icon">🤖</span>
+                            <span class="bonus-title">AI Agent Workflow</span>
+                            <span class="bonus-desc">Full pipeline orchestration with AI at each step</span>
+                        </div>
+                        <div class="bonus-item">
+                            <span class="bonus-icon">📊</span>
+                            <span class="bonus-title">Auto Classification</span>
+                            <span class="bonus-desc">AI-powered reply intent detection</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Lead Detail Modal -->
+    <div class="modal-overlay hidden" id="lead-modal-overlay">
+        <div class="modal" id="lead-modal">
+            <button class="modal-close" id="modal-close">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+            <div class="modal-content" id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
